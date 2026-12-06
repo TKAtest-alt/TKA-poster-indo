@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TKA Bahasa Indonesia Bergambar Kelas 6 — MI Raudhatul Huda</title>
+<style>
+  :root {
+    --primary: #15803d;
+    --primary-dark: #14532d;
+    --primary-light: #22c55e;
+    --primary-bg: #f0fdf4;
+    --primary-border: #bbf7d0;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-600: #475569;
+    --gray-800: #1e293b;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #eef7f1;
+    color: var(--gray-800);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #14532d 0%, #16a34a 100%);
+    color: white;
+    padding: 14px 22px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(20, 83, 45, 0.22);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .school-emblem {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+  }
+  .brand h1 { font-size: 1.06rem; font-weight: 700; }
+  .brand p { font-size: 0.8rem; opacity: 0.92; }
+  .timer-box {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .timer-box.warning { background: #f59e0b; color: #fff; border-color: #fbbf24; }
+  .timer-box.danger { background: #dc2626; color: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
+
+  .container {
+    max-width: 1140px;
+    margin: 22px auto;
+    padding: 0 16px;
+  }
+
+  /* Start Screen */
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 18px rgba(20, 83, 45, 0.07);
+    padding: 28px;
+    border: 1px solid #d1fae5;
+  }
+  .start-screen { max-width: 630px; margin: 28px auto; }
+  .school-header-box {
+    text-align: center;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 2px dashed var(--primary-border);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--primary-bg);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .school-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .start-screen h2 { font-size: 1.42rem; margin-top: 4px; color: #0f172a; }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .info-item {
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .info-item strong { display: block; font-size: 1.15rem; color: var(--primary); }
+  .info-item span { font-size: 0.8rem; color: var(--gray-600); }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+  .form-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  .form-group input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(34,197,94,0.18); }
+
+  /* Exam Layout */
+  .exam-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .exam-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .q-number { font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+  .img-tag {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-left: 8px;
+  }
+  .passage-box {
+    background: var(--primary-bg);
+    border-left: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+    font-size: 0.96rem;
+    white-space: pre-line;
+    color: #1e293b;
+  }
+  .image-container svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  .image-container {
+    margin: 12px 0 16px;
+    text-align: center;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--gray-200);
+  }
+  .question-text {
+    font-weight: 600;
+    font-size: 1.04rem;
+    margin-bottom: 16px;
+    color: #0f172a;
+  }
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #fff;
+  }
+  .option-item:hover { border-color: var(--primary-light); background: var(--primary-bg); }
+  .option-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-bg);
+    font-weight: 600;
+  }
+  .option-item input { margin-top: 4px; accent-color: var(--primary); transform: scale(1.15); }
+
+  .nav-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-200);
+  }
+  .btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-secondary { background: var(--gray-200); color: var(--gray-800); }
+  .btn-secondary:hover:not(:disabled) { background: var(--gray-300); }
+  .btn-warning { background: #f59e0b; color: #fff; }
+  .btn-warning:hover { background: #d97706; }
+  .btn-success { background: #0f766e; color: #fff; width: 100%; margin-top: 14px; font-size: 0.98rem; padding: 12px; }
+  .btn-success:hover { background: #115e59; }
+
+  /* Sidebar Number Grid */
+  .sidebar h3 { font-size: 0.98rem; margin-bottom: 10px; color: var(--primary-dark); }
+  .legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    margin-bottom: 12px;
+    color: var(--gray-600);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .num-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+  .num-btn {
+    padding: 8px 0;
+    border-radius: 7px;
+    border: 1px solid var(--gray-300);
+    background: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    position: relative;
+  }
+  .num-btn.has-img::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f59e0b;
+    position: absolute;
+    top: 3px;
+    right: 3px;
+  }
+  .num-btn.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .num-btn.doubt { background: #f59e0b; color: #fff; border-color: #d97706; }
+  .num-btn.active { outline: 2.5px solid #0f172a; outline-offset: 1px; }
+
+  /* Result Screen */
+  .score-banner {
+    text-align: center;
+    padding: 28px 20px;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    border: 1px solid #86efac;
+  }
+  .score-circle {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: #fff;
+    border: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 14px auto;
+    box-shadow: 0 6px 18px rgba(21,128,61,0.16);
+  }
+  .score-circle .big-score { font-size: 2.2rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+  .score-circle small { font-size: 0.78rem; color: var(--gray-600); font-weight: 600; }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 540px;
+    margin: 16px auto 0;
+  }
+  .stat-box {
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #bbf7d0;
+  }
+  .stat-box strong { display: block; font-size: 1.25rem; }
+  .review-item {
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .review-item.correct { border-left: 5px solid var(--success); }
+  .review-item.wrong { border-left: 5px solid var(--danger); }
+  .tag-status {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tag-correct { background: var(--success-bg); color: var(--success); }
+  .tag-wrong { background: var(--danger-bg); color: var(--danger); }
+  .explanation-box {
+    margin-top: 10px;
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #1e293b;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 0.82rem;
+    color: var(--gray-600);
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap">
+    <div class="school-emblem">MI</div>
+    <div class="brand">
+      <h1>MI Raudhatul Huda — TKA Bahasa Indonesia Kelas 6</h1>
+      <p id="studentDisplay">Simulasi Tes Kemampuan Akademik • 40 Soal Pilihan Ganda (Dilengkapi Soal Bergambar)</p>
+    </div>
+  </div>
+  <div class="timer-box" id="timerBox">
+    <span>⏱️ Sisa Waktu:</span>
+    <span id="timerText">60:00</span>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HALAMAN MULAI -->
+  <div class="card start-screen" id="startScreen">
+    <div class="school-header-box">
+      <span class="badge">SIMULASI CBT MADRASAH</span>
+      <div class="school-title">MI Raudhatul Huda</div>
+      <h2>TKA Bahasa Indonesia Kelas 6</h2>
+    </div>
+    <p style="color: var(--gray-600); font-size: 0.94rem;">
+      Paket latihan terdiri dari <strong>40 soal pilihan ganda (A–D)</strong> mencakup <strong>12 soal berbasis gambar</strong> (poster, grafik, denah, komik, sampul buku, rambu, infografis, iklan, bagan siklus, ilustrasi fabel, kartu pelajar, pengumuman) serta teks bacaan dan kaidah kebahasaan EYD V.
+    </p>
+    <div class="info-grid">
+      <div class="info-item"><strong>40 Soal</strong><span>12 Soal Bergambar</span></div>
+      <div class="info-item"><strong>60 Menit</strong><span>Timer Otomatis</span></div>
+      <div class="info-item"><strong>Skor 0–100</strong><span>Nilai &amp; Pembahasan</span></div>
+    </div>
+    <div class="form-group">
+      <label for="studentName">Nama Siswa</label>
+      <input type="text" id="studentName" placeholder="Masukkan nama lengkap siswa..." />
+    </div>
+    <div class="form-group">
+      <label for="studentClass">Kelas / Nomor Absen (Opsional)</label>
+      <input type="text" id="studentClass" placeholder="Contoh: VI-A / Absen 08" />
+    </div>
+    <button class="btn btn-primary" style="width:100%; padding:13px; font-size:1rem; margin-top:6px;" onclick="startExam()">
+      Mulai Mengerjakan Sekarang
+    </button>
+  </div>
+
+  <!-- HALAMAN UJIAN -->
+  <div class="exam-grid hidden" id="examScreen">
+    <div class="card">
+      <div class="q-header">
+        <div>
+          <span class="q-number" id="qTitle">Soal Nomor 1 dari 40</span>
+          <span class="img-tag hidden" id="qImgBadge">🖼️ Soal Bergambar</span>
+        </div>
+        <span style="font-size:0.85rem; color:var(--gray-600);" id="answeredCount">Terjawab: 0 / 40</span>
+      </div>
+      <div class="passage-box" id="qPassage"></div>
+      <div class="image-container hidden" id="qImageContainer"></div>
+      <div class="question-text" id="qText"></div>
+      <div class="options-list" id="optionsContainer"></div>
+
+      <div class="nav-controls">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+        <button class="btn btn-warning" id="doubtBtn" onclick="toggleDoubt()">🚩 Ragu-ragu</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <div class="card sidebar">
+      <h3>Navigasi Nomor Soal</h3>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--primary)"></i> Dijawab</span>
+        <span><i class="dot" style="background:#f59e0b"></i> Ragu</span>
+        <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1"></i> Kosong</span>
+      </div>
+      <p style="font-size:0.74rem; color:#92400e; margin-bottom:10px;">* Titik oranye kecil menandakan soal bergambar</p>
+      <div class="num-grid" id="numGrid"></div>
+      <button class="btn btn-success" onclick="confirmSubmit()">Selesai &amp; Lihat Skor</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN HASIL & SKOR -->
+  <div class="card hidden" id="resultScreen">
+    <div class="score-banner">
+      <span class="badge">HASIL TKA BAHASA INDONESIA • MI RAUDHATUL HUDA</span>
+      <h2 id="resStudentInfo">Peserta Ujian</h2>
+      <div class="score-circle">
+        <span class="big-score" id="finalScore">0</span>
+        <small>SKOR AKHIR</small>
+      </div>
+      <p id="gradeLabel" style="font-weight:700; font-size:1.1rem; color:#0f172a;"></p>
+      <p id="timeUsedText" style="font-size:0.86rem; color:var(--gray-600); margin-top:4px;"></p>
+
+      <div class="stats-row">
+        <div class="stat-box"><strong style="color:var(--success)" id="statCorrect">0</strong><span>Benar</span></div>
+        <div class="stat-box"><strong style="color:var(--danger)" id="statWrong">0</strong><span>Salah</span></div>
+        <div class="stat-box"><strong style="color:var(--gray-600)" id="statEmpty">0</strong><span>Kosong</span></div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="restartExam()">Ulangi Ujian</button>
+        <button class="btn btn-secondary" onclick="window.print()">Cetak / Simpan PDF Hasil</button>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:14px; font-size:1.15rem; color:var(--primary-dark);">Kunci Jawaban &amp; Pembahasan Lengkap</h3>
+    <div id="reviewContainer"></div>
+  </div>
+</div>
+
+<footer>
+  MI Raudhatul Huda • Simulasi Tes Kemampuan Akademik (TKA) Bahasa Indonesia Kelas 6
+</footer>
+
+<script>
+const QUESTIONS = [{"no": 1, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 480 230\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #bbf7d0;background:#ecfdf5\">\n  <rect x=\"0\" y=\"0\" width=\"480\" height=\"44\" fill=\"#15803d\"/>\n  <text x=\"240\" y=\"28\" font-size=\"16\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">GERAKAN HEMAT AIR BERSIH</text>\n  <circle cx=\"78\" cy=\"116\" r=\"42\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <path d=\"M78 83 C78 83 55 110 55 124 A23 23 0 0 0 101 124 C101 110 78 83 78 83 Z\" fill=\"#3b82f6\"/>\n  <line x1=\"50\" y1=\"145\" x2=\"106\" y2=\"89\" stroke=\"#dc2626\" stroke-width=\"5\"/>\n  <text x=\"136\" y=\"92\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\">1. Tutup keran air rapat-rapat setelah dipakai.</text>\n  <text x=\"136\" y=\"119\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\">2. Gunakan air secukupnya saat mencuci.</text>\n  <text x=\"136\" y=\"146\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\">3. Tampung air hujan untuk menyiram tanaman.</text>\n  <rect x=\"20\" y=\"182\" width=\"440\" height=\"30\" rx=\"6\" fill=\"#bbf7d0\"/>\n  <text x=\"240\" y=\"202\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">\"Setetes Air Sangat Berarti bagi Kehidupan\"</text>\n</svg>", "passage": "Perhatikan poster layanan masyarakat berikut dengan saksama!", "question": "Pesan utama yang ingin disampaikan melalui poster tersebut adalah ....", "options": ["A. Mengajak masyarakat untuk menampung air hujan di setiap kamar mandi", "B. Mengimbau masyarakat agar menghemat penggunaan air bersih dalam kehidupan sehari-hari", "C. Melarang warga menyiram tanaman menggunakan air bersih dari keran", "D. Memberitahukan bahwa persediaan air bersih di seluruh dunia sudah habis"], "answer": 1, "explanation": "Poster berjudul 'Gerakan Hemat Air Bersih' disertai tiga langkah penghematan dan slogan yang mengajak masyarakat menghemat air bersih."}, {"no": 2, "hasImage": false, "passage": "Bacalah paragraf berikut!\nTanaman lidah buaya tidak hanya bermanfaat untuk menyuburkan rambut, tetapi juga berkhasiat menyembuhkan luka bakar ringan. Gel bening di dalam daun lidah buaya mengandung zat antiradang yang mampu menyejukkan kulit. Selain itu, lidah buaya juga sering diolah menjadi minuman segar yang menyehatkan pencernaan.", "question": "Ide pokok paragraf tersebut adalah ....", "options": ["A. Cara mengolah lidah buaya menjadi minuman segar", "B. Kandungan zat antiradang pada daun lidah buaya", "C. Beragam manfaat tanaman lidah buaya", "D. Lidah buaya hanya tumbuh di daerah tropis"], "answer": 2, "explanation": "Paragraf tersebut membahas berbagai manfaat lidah buaya (untuk rambut, luka bakar ringan, dan minuman kesehatan)."}, {"no": 3, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 440 240\" width=\"100%\" style=\"max-width:440px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff\">\n  <text x=\"220\" y=\"24\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Grafik Pengunjung Perpustakaan MI Raudhatul Huda</text>\n  <line x1=\"60\" y1=\"190\" x2=\"400\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"45\" x2=\"60\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- Grid & Y labels -->\n  <line x1=\"60\" y1=\"155\" x2=\"400\" y2=\"155\" stroke=\"#e2e8f0\" stroke-dasharray=\"4\"/>\n  <text x=\"52\" y=\"159\" font-size=\"11\" fill=\"#475569\" text-anchor=\"end\">20</text>\n  <line x1=\"60\" y1=\"120\" x2=\"400\" y2=\"120\" stroke=\"#e2e8f0\" stroke-dasharray=\"4\"/>\n  <text x=\"52\" y=\"124\" font-size=\"11\" fill=\"#475569\" text-anchor=\"end\">40</text>\n  <line x1=\"60\" y1=\"85\" x2=\"400\" y2=\"85\" stroke=\"#e2e8f0\" stroke-dasharray=\"4\"/>\n  <text x=\"52\" y=\"89\" font-size=\"11\" fill=\"#475569\" text-anchor=\"end\">60</text>\n  <line x1=\"60\" y1=\"50\" x2=\"400\" y2=\"50\" stroke=\"#e2e8f0\" stroke-dasharray=\"4\"/>\n  <text x=\"52\" y=\"54\" font-size=\"11\" fill=\"#475569\" text-anchor=\"end\">80</text>\n  <!-- Bars: Senin 40, Selasa 50, Rabu 70, Kamis 45, Jumat 60 -->\n  <rect x=\"80\" y=\"120\" width=\"38\" height=\"70\" fill=\"#22c55e\"/>\n  <text x=\"99\" y=\"114\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">40</text>\n  <text x=\"99\" y=\"208\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">Senin</text>\n\n  <rect x=\"145\" y=\"102.5\" width=\"38\" height=\"87.5\" fill=\"#16a34a\"/>\n  <text x=\"164\" y=\"96\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">50</text>\n  <text x=\"164\" y=\"208\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">Selasa</text>\n\n  <rect x=\"210\" y=\"67.5\" width=\"38\" height=\"122.5\" fill=\"#15803d\"/>\n  <text x=\"229\" y=\"61\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">70</text>\n  <text x=\"229\" y=\"208\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">Rabu</text>\n\n  <rect x=\"275\" y=\"111.25\" width=\"38\" height=\"78.75\" fill=\"#22c55e\"/>\n  <text x=\"294\" y=\"105\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">45</text>\n  <text x=\"294\" y=\"208\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">Kamis</text>\n\n  <rect x=\"340\" y=\"85\" width=\"38\" height=\"105\" fill=\"#16a34a\"/>\n  <text x=\"359\" y=\"79\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">60</text>\n  <text x=\"359\" y=\"208\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">Jumat</text>\n</svg>", "passage": "Perhatikan grafik batang pengunjung perpustakaan berikut!", "question": "Pernyataan yang sesuai dengan isi grafik tersebut adalah ....", "options": ["A. Jumlah pengunjung paling sedikit terjadi pada hari Kamis", "B. Pengunjung pada hari Jumat lebih banyak daripada hari Rabu", "C. Kenaikan pengunjung tertinggi terjadi dari hari Selasa ke hari Rabu", "D. Total pengunjung hari Senin dan Selasa adalah 80 siswa"], "answer": 2, "explanation": "Pada hari Selasa pengunjung 50 siswa dan hari Rabu melonjak menjadi 70 siswa (naik 20 siswa, kenaikan tertinggi dibanding hari lain)."}, {"no": 4, "hasImage": false, "passage": "Bacalah teks berikut!\n(1) Batik merupakan warisan budaya Indonesia yang telah diakui oleh UNESCO. (2) Setiap daerah di Indonesia memiliki motif batik dengan ciri khas dan filosofi berbeda. (3) Misalnya, batik Mega Mendung berasal dari Cirebon, sedangkan batik Parang berasal dari Yogyakarta dan Surakarta. (4) Oleh sebab itu, generasi muda perlu bangga mengenakan batik sebagai wujud pelestarian budaya bangsa.", "question": "Kalimat penjelas yang berisi contoh motif batik ditunjukkan oleh nomor ....", "options": ["A. (1)", "B. (2)", "C. (3)", "D. (4)"], "answer": 2, "explanation": "Kalimat (3) memberikan contoh konkret motif batik beserta daerah asalnya (Mega Mendung dari Cirebon dan Parang dari Yogyakarta/Surakarta)."}, {"no": 5, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 450 195\" width=\"100%\" style=\"max-width:450px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff\">\n  <!-- Panel 1 -->\n  <rect x=\"10\" y=\"12\" width=\"208\" height=\"170\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"2\"/>\n  <text x=\"22\" y=\"30\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">1</text>\n  <rect x=\"25\" y=\"38\" width=\"178\" height=\"44\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\"/>\n  <text x=\"114\" y=\"56\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">\"Aduh, vas bunga Bu Guru</text>\n  <text x=\"114\" y=\"72\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">pecah tersenggol bolaku!\"</text>\n  <circle cx=\"85\" cy=\"122\" r=\"18\" fill=\"#fde68a\" stroke=\"#92400e\"/>\n  <text x=\"85\" y=\"126\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\" text-anchor=\"middle\">Zaki</text>\n  <polygon points=\"135,155 150,125 165,155\" fill=\"#fca5a5\" stroke=\"#b91c1c\"/>\n  <text x=\"150\" y=\"170\" font-size=\"10\" fill=\"#b91c1c\" text-anchor=\"middle\">Vas Pecah</text>\n\n  <!-- Panel 2 -->\n  <rect x=\"232\" y=\"12\" width=\"208\" height=\"170\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"244\" y=\"30\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">2</text>\n  <rect x=\"245\" y=\"38\" width=\"182\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\"/>\n  <text x=\"336\" y=\"55\" font-size=\"10.5\" fill=\"#0f172a\" text-anchor=\"middle\">\"Maaf, Bu. Saya tidak sengaja</text>\n  <text x=\"336\" y=\"69\" font-size=\"10.5\" fill=\"#0f172a\" text-anchor=\"middle\">memecahkan vas bunga ini.\"</text>\n  <text x=\"336\" y=\"84\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">\"Terima kasih sudah jujur, Zaki.\"</text>\n  <circle cx=\"295\" cy=\"132\" r=\"18\" fill=\"#fde68a\" stroke=\"#92400e\"/>\n  <text x=\"295\" y=\"136\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\" text-anchor=\"middle\">Zaki</text>\n  <circle cx=\"375\" cy=\"132\" r=\"20\" fill=\"#bbf7d0\" stroke=\"#15803d\"/>\n  <text x=\"375\" y=\"136\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">Bu Guru</text>\n</svg>", "passage": "Perhatikan komik strip berikut!", "question": "Nilai keteladanan yang ditunjukkan tokoh Zaki pada gambar komik tersebut adalah ....", "options": ["A. berani bermain bola di dalam ruang kelas", "B. jujur dan bertanggung jawab mengakui kesalahan", "C. pandai menyembunyikan pecahan vas bunga", "D. rajin membantu guru menyiram tanaman"], "answer": 1, "explanation": "Pada panel 2, Zaki langsung menemui Bu Guru dan mengakui dengan jujur bahwa ia tidak sengaja memecahkan vas bunga."}, {"no": 6, "hasImage": false, "passage": "Bacalah teks laporan pengamatan berikut!\nSiswa kelas VI MI Raudhatul Huda mengamati proses pembuatan tempe di rumah produksi milik Pak Hasan. Kedelai pilihan dicuci bersih, direbus, lalu direndam semalaman agar kulit arinya mudah terkelupas. Setelah ditiriskan dan diberi ragi tempe, kedelai dibungkus daun pisang dan didiamkan selama dua hari hingga jamur putih tumbuh merata.", "question": "Mengapa kedelai yang sudah direbus harus direndam semalaman?", "options": ["A. Agar kedelai berubah warna menjadi putih bersih", "B. Agar kulit ari kedelai mudah terkelupas", "C. Agar ragi tempe langsung tumbuh dalam satu malam", "D. Agar daun pisang pembungkus tidak mudah robek"], "answer": 1, "explanation": "Dalam teks tertulis secara tersurat: '...lalu direndam semalaman agar kulit arinya mudah terkelupas.'"}, {"no": 7, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 440 230\" width=\"100%\" style=\"max-width:440px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc\">\n  <!-- Compass -->\n  <text x=\"405\" y=\"26\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">U ↑</text>\n  <!-- Roads -->\n  <rect x=\"20\" y=\"100\" width=\"400\" height=\"28\" fill=\"#94a3b8\"/>\n  <text x=\"220\" y=\"118\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Jl. K.H. Ahmad Dahlan</text>\n  <rect x=\"195\" y=\"20\" width=\"28\" height=\"195\" fill=\"#94a3b8\"/>\n  <text x=\"209\" y=\"170\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\" transform=\"rotate(-90 209 170)\">Jl. Melati</text>\n  <!-- Buildings -->\n  <rect x=\"40\" y=\"30\" width=\"135\" height=\"55\" rx=\"6\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"2\"/>\n  <text x=\"107\" y=\"55\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">MI Raudhatul Huda</text>\n  <text x=\"107\" y=\"71\" font-size=\"10\" fill=\"#166534\" text-anchor=\"middle\">(Menghadap Selatan)</text>\n\n  <rect x=\"245\" y=\"30\" width=\"130\" height=\"55\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"310\" y=\"61\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\" text-anchor=\"middle\">Masjid Al-Ikhlas</text>\n\n  <rect x=\"40\" y=\"142\" width=\"135\" height=\"55\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"107\" y=\"173\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Puskesmas</text>\n\n  <rect x=\"245\" y=\"142\" width=\"130\" height=\"55\" rx=\"6\" fill=\"#fce7f3\" stroke=\"#db2777\" stroke-width=\"2\"/>\n  <text x=\"310\" y=\"173\" font-size=\"11\" font-weight=\"bold\" fill=\"#9d174d\" text-anchor=\"middle\">Kantor Pos</text>\n</svg>", "passage": "Perhatikan denah lokasi berikut!", "question": "Berdasarkan denah tersebut, jika siswa keluar dari gerbang MI Raudhatul Huda lalu berjalan ke arah timur melewati perempatan, bangunan yang berada di sebelah utara jalan adalah ....", "options": ["A. Puskesmas", "B. Kantor Pos", "C. Masjid Al-Ikhlas", "D. Rumah Sakit"], "answer": 2, "explanation": "MI Raudhatul Huda berada di barat laut perempatan menghadap selatan (Jl. K.H. Ahmad Dahlan). Berjalan ke timur (kanan) melewati perempatan, di sebelah utara (atas) jalan terdapat Masjid Al-Ikhlas."}, {"no": 8, "hasImage": false, "passage": "Bacalah teks eksplanasi berikut!\nGempa bumi tektonik terjadi akibat pergeseran lempeng-lempeng kerak bumi secara tiba-tiba. Pergeseran ini melepaskan energi besar yang merambat ke permukaan bumi dalam bentuk gelombang getaran. Semakin dangkal pusat gempa, semakin kuat pula guncangan yang dirasakan di permukaan.", "question": "Simpulan yang tepat dari paragraf eksplanasi tersebut adalah ....", "options": ["A. Semua gempa bumi disebabkan oleh letusan gunung berapi aktif", "B. Gempa tektonik terjadi karena pergeseran lempeng bumi yang menimbulkan getaran di permukaan", "C. Pusat gempa yang sangat dalam selalu menimbulkan kerusakan paling parah", "D. Lempeng kerak bumi tidak pernah bergerak kecuali saat musim hujan"], "answer": 1, "explanation": "Simpulan merangkum penyebab dan akibat gempa tektonik sesuai keseluruhan isi paragraf."}, {"no": 9, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 320 235\" width=\"100%\" style=\"max-width:320px;border-radius:10px;border:2px solid #15803d;background:linear-gradient(180deg,#dcfce7 0%,#fef9c3 100%)\">\n  <rect x=\"18\" y=\"14\" width=\"284\" height=\"207\" rx=\"8\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.5\"/>\n  <text x=\"160\" y=\"38\" font-size=\"11\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">SERI LITERASI NUSANTARA</text>\n  <text x=\"160\" y=\"68\" font-size=\"18\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">Petualangan di Hutan</text>\n  <text x=\"160\" y=\"90\" font-size=\"18\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">Bakau Pesisir</text>\n  <!-- Illustration inside cover -->\n  <ellipse cx=\"160\" cy=\"155\" rx=\"85\" ry=\"22\" fill=\"#38bdf8\"/>\n  <path d=\"M120 155 Q135 110 150 155 M155 155 Q170 105 185 155 M138 155 Q155 100 172 155\" stroke=\"#15803d\" stroke-width=\"4\" fill=\"none\"/>\n  <circle cx=\"160\" cy=\"115\" r=\"22\" fill=\"#16a34a\"/>\n  <text x=\"160\" y=\"194\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\" text-anchor=\"middle\">Penulis: Nabila Rahmawati</text>\n  <text x=\"160\" y=\"211\" font-size=\"10.5\" fill=\"#475569\" text-anchor=\"middle\">Penerbit: Pustaka Cendekia</text>\n</svg>", "passage": "Perhatikan gambar sampul buku berikut!", "question": "Berdasarkan ilustrasi dan judul pada sampul buku tersebut, isi buku kemungkinan besar menceritakan tentang ....", "options": ["A. cara beternak ikan air tawar di kolam pekarangan", "B. kisah perjalanan dan pelestarian ekosistem hutan bakau di tepi pantai", "C. panduan mendaki gunung berapi di Pulau Jawa", "D. sejarah berdirinya pelabuhan perdagangan di kota besar"], "answer": 1, "explanation": "Judul 'Petualangan di Hutan Bakau Pesisir' serta gambar pohon bakau di tepi perairan menunjukkan cerita bertema petualangan di ekosistem hutan bakau pesisir."}, {"no": 10, "hasImage": false, "passage": "Bacalah kutipan pidato berikut!\nHadirin yang berbahagia, membaca adalah jendela dunia. Dengan membiasakan membaca buku setiap hari, wawasan kita akan semakin luas dan daya pikir kita semakin terasah. Oleh karena itu, mari kita manfaatkan waktu luang di rumah maupun di perpustakaan madrasah untuk membaca buku yang bermanfaat.", "question": "Bagian pidato tersebut termasuk ke dalam struktur ....", "options": ["A. salam pembuka", "B. ucapan syukur", "C. isi pidato (ajakan)", "D. salam penutup"], "answer": 2, "explanation": "Kutipan tersebut berisi paparan manfaat membaca dan kalimat ajakan ('Oleh karena itu, mari kita manfaatkan...'), yang merupakan bagian isi pidato."}, {"no": 11, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 360 175\" width=\"100%\" style=\"max-width:360px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff\">\n  <!-- Sign 1 -->\n  <circle cx=\"95\" cy=\"75\" r=\"46\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"8\"/>\n  <rect x=\"75\" y=\"55\" width=\"40\" height=\"40\" rx=\"4\" fill=\"#1e293b\"/>\n  <text x=\"95\" y=\"80\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">HP</text>\n  <line x1=\"63\" y1=\"43\" x2=\"127\" y2=\"107\" stroke=\"#dc2626\" stroke-width=\"7\"/>\n  <text x=\"95\" y=\"145\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Gambar A</text>\n\n  <!-- Sign 2 -->\n  <circle cx=\"265\" cy=\"75\" r=\"46\" fill=\"#2563eb\"/>\n  <polygon points=\"248,68 265,68 282,53 282,97 265,82 248,82\" fill=\"#ffffff\"/>\n  <path d=\"M290 65 Q298 75 290 85\" stroke=\"#ffffff\" stroke-width=\"3\" fill=\"none\"/>\n  <text x=\"265\" y=\"145\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Gambar B</text>\n</svg>", "passage": "Perhatikan kedua gambar simbol rambu informasi berikut!", "question": "Makna yang tepat untuk Gambar A dan Gambar B secara berturut-turut adalah ....", "options": ["A. Dilarang membawa buku dan dilarang berbicara", "B. Dilarang mengaktifkan/menggunakan telepon genggam dan area pengeras suara/informasi", "C. Wajib mematikan lampu dan wajib menyalakan radio", "D. Tempat penjualan ponsel dan ruang studio musik"], "answer": 1, "explanation": "Gambar A bertanda lingkaran merah bergaris miring dengan gambar HP berarti larangan menggunakan ponsel; Gambar B berlatar biru dengan simbol megafon berarti petunjuk pusat informasi/pengeras suara."}, {"no": 12, "hasImage": false, "passage": "Bacalah pantun berikut!\nBuah mangga buah kedondong,\nManis rasanya dimakan siang.\nJangan suka berbuat bohong,\n[...]", "question": "Baris keempat yang paling tepat untuk melengkapi pantun tersebut adalah ....", "options": ["A. Nanti hidupmu selalu senang.", "B. Kelak tiada teman yang sayang.", "C. Agar dipuji oleh semua orang.", "D. Karena jujur membawa untung."], "answer": 1, "explanation": "Pantun bersajak a-b-a-b (-dong, -ang, -hong, -ang) dan berisi nasihat akibat berbohong: 'Kelak tiada teman yang sayang' berima -ang dan logis."}, {"no": 13, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 440 215\" width=\"100%\" style=\"max-width:440px;border-radius:10px;border:1px solid #bbf7d0;background:#f0fdf4\">\n  <rect x=\"0\" y=\"0\" width=\"440\" height=\"38\" fill=\"#14532d\"/>\n  <text x=\"220\" y=\"24\" font-size=\"14\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">LAMA WAKTU TERURAINYA SAMPAH DI TANAH</text>\n  <!-- 3 boxes -->\n  <rect x=\"18\" y=\"52\" width=\"126\" height=\"142\" rx=\"8\" fill=\"#ffffff\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n  <text x=\"81\" y=\"80\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">Kulit Pisang</text>\n  <circle cx=\"81\" cy=\"118\" r=\"24\" fill=\"#fef08a\"/>\n  <text x=\"81\" y=\"123\" font-size=\"12\" font-weight=\"bold\" fill=\"#854d0e\" text-anchor=\"middle\">Organik</text>\n  <text x=\"81\" y=\"166\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">2 – 5 Minggu</text>\n\n  <rect x=\"157\" y=\"52\" width=\"126\" height=\"142\" rx=\"8\" fill=\"#ffffff\" stroke=\"#f59e0b\" stroke-width=\"2\"/>\n  <text x=\"220\" y=\"80\" font-size=\"13\" font-weight=\"bold\" fill=\"#b45309\" text-anchor=\"middle\">Kaleng Minuman</text>\n  <circle cx=\"220\" cy=\"118\" r=\"24\" fill=\"#e2e8f0\"/>\n  <text x=\"220\" y=\"123\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">Logam</text>\n  <text x=\"220\" y=\"166\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">80 – 100 Tahun</text>\n\n  <rect x=\"296\" y=\"52\" width=\"126\" height=\"142\" rx=\"8\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"359\" y=\"80\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\" text-anchor=\"middle\">Botol Plastik</text>\n  <circle cx=\"359\" cy=\"118\" r=\"24\" fill=\"#fee2e2\"/>\n  <text x=\"359\" y=\"123\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Anorganik</text>\n  <text x=\"359\" y=\"166\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">450 Tahun</text>\n</svg>", "passage": "Perhatikan infografis berikut!", "question": "Berdasarkan infografis tersebut, selisih waktu terurainya botol plastik dan kaleng minuman paling lama adalah ....", "options": ["A. 350 tahun", "B. 370 tahun", "C. 400 tahun", "D. 550 tahun"], "answer": 0, "explanation": "Botol plastik membutuhkan waktu 450 tahun, sedangkan waktu terlama kaleng minuman adalah 100 tahun. Selisihnya = 450 – 100 = 350 tahun."}, {"no": 14, "hasImage": false, "passage": "Bacalah puisi berikut!\nMentari pagi menyapa bumi\nEmbun berkilau di ujung dedaunan\nBurung-burung berkicau riang\nMenyambut hari penuh harapan", "question": "Suasana yang tergambar dalam kutipan puisi tersebut adalah ....", "options": ["A. mencekam dan sedih", "B. cerah dan penuh semangat", "C. sunyi dan menegangkan", "D. gelisah dan kecewa"], "answer": 1, "explanation": "Ungkapan 'mentari pagi menyapa', 'embun berkilau', 'berkicau riang', dan 'penuh harapan' melukiskan suasana pagi yang cerah dan penuh semangat."}, {"no": 15, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 460 210\" width=\"100%\" style=\"max-width:460px;border-radius:10px;border:2px solid #d97706;background:#fffbeb\">\n  <rect x=\"14\" y=\"14\" width=\"432\" height=\"182\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\"/>\n  <circle cx=\"82\" cy=\"105\" r=\"46\" fill=\"#f59e0b\"/>\n  <text x=\"82\" y=\"101\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">100%</text>\n  <text x=\"82\" y=\"119\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">MURNI</text>\n  <text x=\"290\" y=\"50\" font-size=\"18\" font-weight=\"bold\" fill=\"#92400e\" text-anchor=\"middle\">MADU HUTAN ALAMI</text>\n  <text x=\"290\" y=\"76\" font-size=\"12.5\" fill=\"#78350f\" text-anchor=\"middle\">• Dipanen langsung dari hutan tropis</text>\n  <text x=\"290\" y=\"98\" font-size=\"12.5\" fill=\"#78350f\" text-anchor=\"middle\">• Tanpa pemanis buatan &amp; bahan pengawet</text>\n  <text x=\"290\" y=\"120\" font-size=\"12.5\" fill=\"#78350f\" text-anchor=\"middle\">• Menjaga daya tahan tubuh keluarga</text>\n  <rect x=\"180\" y=\"140\" width=\"220\" height=\"34\" rx=\"17\" fill=\"#15803d\"/>\n  <text x=\"290\" y=\"162\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Pesan Sekarang: 0812-3456-7890</text>\n</svg>", "passage": "Perhatikan gambar iklan berikut!", "question": "Keunggulan produk yang ditawarkan dalam iklan tersebut adalah ....", "options": ["A. Harganya paling murah dibandingkan seluruh produk madu di pasaran", "B. Dipanen langsung dari hutan tropis serta bebas pemanis buatan dan pengawet", "C. Tersedia dalam berbagai rasa buah-buahan segar", "D. Gratis ongkos kirim ke seluruh wilayah Indonesia"], "answer": 1, "explanation": "Pada iklan tercantum tiga poin keunggulan, antara lain dipanen langsung dari hutan tropis serta tanpa pemanis buatan dan bahan pengawet."}, {"no": 16, "hasImage": false, "passage": "Bacalah penggalan cerita berikut!\nHari itu hujan turun sangat deras ketika pulang sekolah. Rendra melihat Nenek Sari kesulitan membawa dua keranjang belanjaan di pinggir jalan. Tanpa berpikir panjang, Rendra segera memayungi Nenek Sari dan membantu membawakan salah satu keranjangnya hingga sampai ke rumah nenek tersebut.", "question": "Sifat tokoh Rendra berdasarkan penggalan cerita tersebut adalah ....", "options": ["A. penolong dan peduli terhadap sesama", "B. ceroboh dan tergesa-gesa", "C. pendiam dan suka menyendiri", "D. angkuh dan pilih-pilih teman"], "answer": 0, "explanation": "Tindakan Rendra yang sigap memayungi dan membawakan belanjaan Nenek Sari menunjukkan sikap suka menolong dan peduli."}, {"no": 17, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 430 215\" width=\"100%\" style=\"max-width:430px;border-radius:10px;border:1px solid #93c5fd;background:#eff6ff\">\n  <text x=\"215\" y=\"24\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">Bagan Proses Terjadinya Hujan (Siklus Air)</text>\n  <rect x=\"25\" y=\"135\" width=\"110\" height=\"44\" rx=\"8\" fill=\"#2563eb\"/>\n  <text x=\"80\" y=\"155\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">1. Evaporasi</text>\n  <text x=\"80\" y=\"170\" font-size=\"10\" fill=\"#dbeafe\" text-anchor=\"middle\">(Penguapan Air)</text>\n\n  <path d=\"M80 132 L80 95\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" marker-end=\"url(#arr)\"/>\n  <rect x=\"25\" y=\"45\" width=\"110\" height=\"44\" rx=\"8\" fill=\"#0284c7\"/>\n  <text x=\"80\" y=\"65\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">2. Kondensasi</text>\n  <text x=\"80\" y=\"80\" font-size=\"10\" fill=\"#e0f2fe\" text-anchor=\"middle\">(Pembentukan Awan)</text>\n\n  <path d=\"M140 67 L285 67\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <rect x=\"290\" y=\"45\" width=\"115\" height=\"44\" rx=\"8\" fill=\"#0369a1\"/>\n  <text x=\"347\" y=\"65\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">3. Presipitasi</text>\n  <text x=\"347\" y=\"80\" font-size=\"10\" fill=\"#e0f2fe\" text-anchor=\"middle\">(Turunnya Hujan)</text>\n\n  <path d=\"M347 93 L347 132\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <rect x=\"290\" y=\"135\" width=\"115\" height=\"44\" rx=\"8\" fill=\"#15803d\"/>\n  <text x=\"347\" y=\"155\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">4. Infiltrasi</text>\n  <text x=\"347\" y=\"170\" font-size=\"10\" fill=\"#dcfce7\" text-anchor=\"middle\">(Penyerapan Tanah)</text>\n</svg>", "passage": "Perhatikan bagan siklus air berikut!", "question": "Berdasarkan bagan tersebut, tahap yang terjadi tepat setelah proses kondensasi (pembentukan awan) adalah ....", "options": ["A. evaporasi (penguapan air)", "B. presipitasi (turunnya hujan)", "C. infiltrasi (penyerapan tanah)", "D. transpirasi (penguapan tumbuhan)"], "answer": 1, "explanation": "Sesuai tanda panah pada bagan: 1. Evaporasi → 2. Kondensasi → 3. Presipitasi (Turunnya Hujan) → 4. Infiltrasi."}, {"no": 18, "hasImage": false, "passage": "Bacalah dua teks berikut!\nTeks 1:\nKereta api cepat menjadi pilihan transportasi modern antarkota karena mampu menempuh jarak jauh dalam waktu singkat dan bebas dari kemacetan jalan raya.\n\nTeks 2:\nPesawat terbang merupakan moda transportasi udara yang sangat efisien untuk perjalanan antarpulau maupun antarnegara karena kecepatan tempuhnya yang sangat tinggi.", "question": "Persamaan topik yang dibahas dalam kedua teks tersebut adalah ....", "options": ["A. keunggulan alat transportasi modern dalam mengefisienkan waktu perjalanan", "B. mahalnya harga tiket transportasi umum saat musim liburan", "C. cara membeli tiket kereta api dan pesawat secara daring", "D. dampak polusi udara akibat kendaraan bermotor di perkotaan"], "answer": 0, "explanation": "Kedua teks sama-sama membahas moda transportasi modern (kereta cepat dan pesawat) yang unggul karena menghemat waktu tempuh."}, {"no": 19, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 420 190\" width=\"100%\" style=\"max-width:420px;border-radius:10px;border:1px solid #bbf7d0;background:#ecfdf5\">\n  <!-- River -->\n  <rect x=\"15\" y=\"115\" width=\"390\" height=\"58\" rx=\"6\" fill=\"#38bdf8\"/>\n  <text x=\"210\" y=\"164\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Sungai Lebar Berarus Deras</text>\n  <!-- Crocodiles lined up -->\n  <rect x=\"75\" y=\"102\" width=\"65\" height=\"22\" rx=\"8\" fill=\"#15803d\"/>\n  <text x=\"107\" y=\"117\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Buaya 1</text>\n  <rect x=\"175\" y=\"102\" width=\"65\" height=\"22\" rx=\"8\" fill=\"#15803d\"/>\n  <text x=\"207\" y=\"117\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Buaya 2</text>\n  <rect x=\"275\" y=\"102\" width=\"65\" height=\"22\" rx=\"8\" fill=\"#15803d\"/>\n  <text x=\"307\" y=\"117\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Buaya 3</text>\n  <!-- Kancil jumping -->\n  <circle cx=\"207\" cy=\"66\" r=\"20\" fill=\"#d97706\"/>\n  <text x=\"207\" y=\"70\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Kancil</text>\n  <path d=\"M110 95 Q158 55 190 66\" stroke=\"#b45309\" stroke-width=\"2.5\" stroke-dasharray=\"4\" fill=\"none\"/>\n  <path d=\"M225 66 Q265 55 305 95\" stroke=\"#b45309\" stroke-width=\"2.5\" stroke-dasharray=\"4\" fill=\"none\"/>\n  <text x=\"210\" y=\"28\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">\"Satu, dua, tiga... terima kasih sudah berbaris!\"</text>\n</svg>", "passage": "Perhatikan ilustrasi cerita fabel berikut!", "question": "Berdasarkan ilustrasi gambar tersebut, cara cerdik yang dilakukan Kancil untuk menyeberangi sungai adalah ....", "options": ["A. membuat perahu dari batang pohon kelapa", "B. meminta buaya-buaya berbaris rapi lalu melompati punggung mereka sambil berhitung", "C. berenang sekuat tenaga melawan arus sungai yang deras", "D. menunggu hingga air sungai surut pada musim kemarau"], "answer": 1, "explanation": "Dalam gambar terlihat Kancil melompati punggung Buaya 1, Buaya 2, dan Buaya 3 yang berbaris sambil menghitungnya."}, {"no": 20, "hasImage": false, "passage": "Cermatilah petunjuk membuat jus alpukat berikut!\n(1) Nyalakan blender hingga daging alpukat halus dan tercampur rata.\n(2) Belah buah alpukat matang, lalu keruk daging buahnya ke dalam tabung blender.\n(3) Tuang jus alpukat ke dalam gelas saji dan tambahkan susu kental manis cokelat.\n(4) Tambahkan air matang secukupnya, gula pasir, dan es batu ke dalam tabung blender.", "question": "Urutan langkah membuat jus alpukat yang tepat adalah ....", "options": ["A. (2) – (4) – (1) – (3)", "B. (2) – (1) – (4) – (3)", "C. (4) – (2) – (1) – (3)", "D. (1) – (2) – (4) – (3)"], "answer": 0, "explanation": "Urutan logis: keruk buah alpukat (2) → masukkan air, gula, es batu (4) → haluskan dengan blender (1) → tuang ke gelas & beri topping (3)."}, {"no": 21, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 420 205\" width=\"100%\" style=\"max-width:420px;border-radius:10px;border:2px solid #15803d;background:#ffffff\">\n  <rect x=\"0\" y=\"0\" width=\"420\" height=\"45\" fill=\"#15803d\"/>\n  <text x=\"210\" y=\"21\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KARTU PELAJAR MI RAUDHATUL HUDA</text>\n  <text x=\"210\" y=\"37\" font-size=\"10\" fill=\"#dcfce7\" text-anchor=\"middle\">Jl. Pendidikan No. 14 • Tahun Pelajaran 2026/2027</text>\n  <rect x=\"24\" y=\"62\" width=\"76\" height=\"95\" rx=\"6\" fill=\"#e2e8f0\" stroke=\"#94a3b8\"/>\n  <text x=\"62\" y=\"114\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">FOTO 3x4</text>\n  <text x=\"118\" y=\"78\" font-size=\"12\" fill=\"#0f172a\"><tspan font-weight=\"bold\">Nama   :</tspan> Aisyah Putri Ramadhani</text>\n  <text x=\"118\" y=\"100\" font-size=\"12\" fill=\"#0f172a\"><tspan font-weight=\"bold\">NISN   :</tspan> 0148293012</text>\n  <text x=\"118\" y=\"122\" font-size=\"12\" fill=\"#0f172a\"><tspan font-weight=\"bold\">TTL    :</tspan> Brebes, 18 Agustus 2014</text>\n  <text x=\"118\" y=\"144\" font-size=\"12\" fill=\"#0f172a\"><tspan font-weight=\"bold\">Alamat :</tspan> Desa Krajan RT 02 RW 04</text>\n  <text x=\"118\" y=\"166\" font-size=\"12\" fill=\"#0f172a\"><tspan font-weight=\"bold\">Kelas  :</tspan> VI-B</text>\n</svg>", "passage": "Perhatikan gambar kartu pelajar berikut!", "question": "Jika Aisyah hendak mengisi formulir lomba kaligrafi pada kolom 'Tempat, Tanggal Lahir', isian yang tepat sesuai data kartu pelajar adalah ....", "options": ["A. 0148293012", "B. Desa Krajan RT 02 RW 04", "C. Brebes, 18 Agustus 2014", "D. MI Raudhatul Huda"], "answer": 2, "explanation": "Pada kartu pelajar tertulis TTL (Tempat, Tanggal Lahir): Brebes, 18 Agustus 2014."}, {"no": 22, "hasImage": false, "passage": "Bacalah kalimat berikut!\nPara siswa kelas VI sedang melakukan eksperimen ilmiah di laboratorium IPA.", "question": "Makna kata 'eksperimen' pada kalimat tersebut adalah ....", "options": ["A. pengamatan tanpa alat", "B. percobaan yang bersistem dan berencana", "C. diskusi kelompok di luar kelas", "D. perlombaan antarsekolah"], "answer": 1, "explanation": "Menurut KBBI, 'eksperimen' berarti percobaan yang bersistem dan berencana untuk membuktikan kebenaran suatu teori atau gejala."}, {"no": 23, "hasImage": true, "imageSvg": "<svg viewBox=\"0 0 480 210\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:2px solid #16a34a;background:#f0fdf4\">\n  <rect x=\"16\" y=\"14\" width=\"448\" height=\"182\" rx=\"8\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"1.5\"/>\n  <text x=\"240\" y=\"38\" font-size=\"15\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\" text-decoration=\"underline\">PENGUMUMAN LOMBA KEBERSIHAN KELAS</text>\n  <text x=\"32\" y=\"66\" font-size=\"12\" fill=\"#1e293b\">Diberitahukan kepada seluruh siswa kelas I–VI MI Raudhatul Huda bahwa</text>\n  <text x=\"32\" y=\"84\" font-size=\"12\" fill=\"#1e293b\">lomba kebersihan kelas akan dilaksanakan pada:</text>\n  <text x=\"48\" y=\"110\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Hari, Tanggal : Sabtu, 12 September 2026</text>\n  <text x=\"48\" y=\"129\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Waktu         : Pukul 07.30 WIB s.d. selesai</text>\n  <text x=\"32\" y=\"155\" font-size=\"12\" fill=\"#1e293b\">Setiap kelas wajib menyiapkan alat kebersihan masing-masing.</text>\n  <text x=\"444\" y=\"182\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"end\">Ketua Panitia, Ahmad Fauzi</text>\n</svg>", "passage": "Perhatikan papan pengumuman berikut!", "question": "Informasi yang sesuai dengan isi pengumuman tersebut adalah ....", "options": ["A. Lomba kebersihan kelas hanya diikuti oleh siswa kelas VI", "B. Kegiatan lomba dilaksanakan pada hari Sabtu pukul 07.30 WIB", "C. Alat kebersihan seluruhnya disediakan oleh ketua panitia", "D. Pengumuman tersebut ditulis oleh Kepala MI Raudhatul Huda"], "answer": 1, "explanation": "Dalam pengumuman tercantum Hari, Tanggal: Sabtu, 12 September 2026 dan Waktu: Pukul 07.30 WIB s.d. selesai."}, {"no": 24, "hasImage": false, "passage": "Bacalah kalimat berikut!\nHarga kebutuhan pokok di pasar tradisional mulai stabil setelah pasokan dari petani kembali lancar.", "question": "Antonim kata 'stabil' pada kalimat tersebut adalah ....", "options": ["A. tetap", "B. mantap", "C. labil", "D. aman"], "answer": 2, "explanation": "Lawan kata (antonim) dari 'stabil' (tetap/tidak berubah-ubah) adalah 'labil' (goyah/mudah berubah)."}, {"no": 25, "hasImage": false, "passage": "Bacalah ilustrasi berikut!\nSejak ayahnya sakit, Kak Hasan bekerja paruh waktu sepulang kuliah untuk membantu membiayai sekolah adik-adiknya. Ia menjadi [...] bagi keluarganya.", "question": "Ungkapan yang tepat untuk melengkapi bagian rumpang tersebut adalah ....", "options": ["A. buah tangan", "B. tulang punggung", "C. kambing hitam", "D. meja hijau"], "answer": 1, "explanation": "'Tulang punggung' bermakna kias orang yang menjadi tumpuan atau penopang utama nafkah keluarga."}, {"no": 26, "hasImage": false, "passage": "Bacalah ilustrasi berikut!\nSalma selalu menabung sebagian uang sakunya setiap hari di celengan. Setelah satu tahun, uang tabungan Salma terkumpul banyak dan cukup untuk membeli tas sekolah baru tanpa meminta uang kepada orang tuanya.", "question": "Peribahasa yang sesuai dengan ilustrasi tersebut adalah ....", "options": ["A. Air beriak tanda tak dalam", "B. Sedikit demi sedikit lama-lama menjadi bukit", "C. Bagai pungguk merindukan bulan", "D. Besar pasak daripada tiang"], "answer": 1, "explanation": "Peribahasa 'sedikit demi sedikit lama-lama menjadi bukit' berarti usaha atau tabungan kecil yang dilakukan terus-menerus akan membuahkan hasil besar."}, {"no": 27, "hasImage": false, "passage": "Cermatilah daftar kata berikut!\n(1) izajah\n(2) jadwal\n(3) kreatifitas\n(4) nasihat", "question": "Kata baku yang penulisannya sudah sesuai dengan KBBI ditunjukkan oleh nomor ....", "options": ["A. (1) dan (2)", "B. (1) dan (3)", "C. (2) dan (4)", "D. (3) dan (4)"], "answer": 2, "explanation": "Kata baku yang tepat adalah 'jadwal' (bukan jadual) dan 'nasihat' (bukan nasehat). Adapun 'izajah' seharusnya 'ijazah', dan 'kreatifitas' seharusnya 'kreativitas'."}, {"no": 28, "hasImage": false, "passage": "Bacalah kalimat berikut!\n\"Kapan rombongan studi wisata MI Raudhatul Huda akan berangkat ke Yogyakarta[...]\" tanya Ibu kepada Farhan.", "question": "Tanda baca yang tepat untuk melengkapi bagian rumpang di dalam tanda petik tersebut adalah ....", "options": ["A. tanda koma (,)", "B. tanda seru (!)", "C. tanda tanya (?)", "D. tanda titik (.)"], "answer": 2, "explanation": "Kalimat di dalam tanda petik diawali kata tanya 'Kapan', sehingga diakhiri dengan tanda tanya (?)."}, {"no": 29, "hasImage": false, "passage": "Perhatikan penulisan judul karangan berikut!\nmemelihara kelestarian terumbu karang di laut indonesia", "question": "Penulisan judul karangan tersebut yang sesuai dengan kaidah EYD V adalah ....", "options": ["A. Memelihara Kelestarian Terumbu Karang Di Laut Indonesia", "B. Memelihara Kelestarian Terumbu Karang di Laut Indonesia", "C. Memelihara kelestarian terumbu karang di laut Indonesia", "D. Memelihara Kelestarian Terumbu Karang di laut Indonesia"], "answer": 1, "explanation": "Dalam judul, setiap kata diawali huruf kapital kecuali kata tugas seperti preposisi 'di' yang terletak di tengah judul."}, {"no": 30, "hasImage": false, "passage": "Bacalah kalimat tidak efektif berikut!\nAgar supaya lulus dengan nilai memuaskan, siswa kelas VI harus rajin belajar.", "question": "Perbaikan kalimat tersebut agar menjadi kalimat efektif adalah ....", "options": ["A. Agar lulus dengan nilai memuaskan, siswa kelas VI harus rajin belajar.", "B. Supaya agar lulus dengan nilai memuaskan, siswa kelas VI harus rajin belajar.", "C. Agar supaya lulus dengan nilai yang sangat memuaskan sekali, siswa harus rajin belajar.", "D. Demi untuk agar lulus dengan nilai memuaskan, siswa kelas VI harus rajin belajar."], "answer": 0, "explanation": "Kata 'agar' dan 'supaya' memiliki makna yang sama sehingga penggunaan keduanya secara bersamaan ('agar supaya') merupakan pemborosan kata. Gunakan salah satu saja."}, {"no": 31, "hasImage": false, "passage": "Bacalah kalimat berikut!\nOmbak besar di pantai selatan itu berlari-lari mengejar langkah kaki para wisatawan.", "question": "Majas yang terkandung dalam kalimat tersebut adalah ....", "options": ["A. hiperbola", "B. personifikasi", "C. litotes", "D. asosiasi"], "answer": 1, "explanation": "Majas personifikasi mengumpamakan benda mati ('ombak') seolah-olah memiliki sifat atau perilaku manusia ('berlari-lari mengejar')."}, {"no": 32, "hasImage": false, "passage": "Bacalah paragraf berikut!\nSore itu, langit di atas Desa Kaligangsa tampak mendung pekat. Angin bertiup kencang menggoyangkan ranting-ranting pohon mangga di halaman rumah. Tidak lama kemudian, titik-titik air hujan mulai turun membasahi tanah yang kering.", "question": "Jenis paragraf tersebut berdasarkan isinya adalah ....", "options": ["A. deskripsi", "B. persuasi", "C. argumentasi", "D. eksposisi"], "answer": 0, "explanation": "Paragraf deskripsi menggambarkan keadaan atau suasana suatu tempat/peristiwa secara rinci sehingga pembaca seolah-olah melihat dan merasakannya langsung."}, {"no": 33, "hasImage": false, "passage": "Bacalah cuplikan riwayat tokoh berikut!\nRaden Ajeng Kartini lahir di Jepara pada tanggal 21 April 1879. Meskipun pada masa itu perempuan dibatasi untuk menempuh pendidikan tinggi, Kartini terus belajar dengan membaca banyak buku dan surat kabar. Ia kemudian mendirikan sekolah khusus perempuan agar kaum wanita memiliki wawasan luas dan mandiri.", "question": "Hal yang dapat diteladani dari sosok R.A. Kartini berdasarkan teks tersebut adalah ....", "options": ["A. Semangat belajar tinggi dan memperjuangkan pendidikan bagi kaum perempuan", "B. Menolak membaca buku dan surat kabar berbahasa asing", "C. Mendirikan sekolah khusus untuk kaum bangsawan saja", "D. Meminta pemerintah Belanda melarang perempuan bersekolah"], "answer": 0, "explanation": "Keteladanan Kartini dalam kutipan tersebut adalah kegemarannya membaca/belajar serta perjuangannya membuka akses pendidikan bagi perempuan."}, {"no": 34, "hasImage": false, "passage": "Bacalah kalimat berikut!\nKakak membeli perlengkapan sekolah [...] buku tulis, pensil, penggaris, dan penghapus.", "question": "Tanda baca yang tepat untuk melengkapi bagian rumpang tersebut adalah ....", "options": ["A. tanda titik koma (;)", "B. tanda titik dua (:)", "C. tanda hubung (-)", "D. tanda petik (\")"], "answer": 1, "explanation": "Tanda titik dua (:) digunakan pada akhir pernyataan lengkap yang diikuti pemerincian."}, {"no": 35, "hasImage": false, "passage": "Bacalah kalimat berikut!\nWarga desa bergotong royong [...] jembatan bambu yang rusak akibat banjir bandang pekan lalu.", "question": "Kata berimbuhan yang tepat untuk melengkapi kalimat tersebut adalah ....", "options": ["A. diperbaiki", "B. memperbaiki", "C. perbaikan", "D. terperbaiki"], "answer": 1, "explanation": "Subjek 'Warga desa' melakukan tindakan aktif terhadap objek 'jembatan bambu', sehingga kata kerja aktif yang tepat adalah 'memperbaiki'."}, {"no": 36, "hasImage": false, "passage": "Bacalah paragraf berikut!\nPenggunaan pupuk kompos dari daun kering sangat bermanfaat bagi kesuburan tanah. Selain ramah lingkungan, pupuk kompos juga mampu menggemburkan struktur tanah sehingga akar tanaman mudah menyerap unsur hara. Harga pembuatannya pun jauh lebih hemat dibandingkan pupuk kimia.", "question": "Tanggapan yang logis dan sesuai dengan isi paragraf tersebut adalah ....", "options": ["A. Daun kering sebaiknya dibakar saja agar tidak mengotori halaman", "B. Petani dan warga sebaiknya mulai mengolah sampah daun menjadi pupuk kompos karena murah dan menyuburkan tanah", "C. Pupuk kimia tidak boleh digunakan sama sekali di seluruh lahan pertanian", "D. Pupuk kompos hanya cocok digunakan untuk tanaman hias di dalam pot"], "answer": 1, "explanation": "Tanggapan pada pilihan B mendukung gagasan utama paragraf secara logis berdasarkan manfaat dan efisiensi pupuk kompos."}, {"no": 37, "hasImage": false, "passage": "Perhatikan kalimat-kalimat berikut!\n(1) Pada hari sabtu, kami berkunjung ke Museum Sangiran.\n(2) Paman baru saja pulang menunaikan ibadah haji dari Tanah Suci.\n(3) Sungai Serayu melintasi beberapa kabupaten di Jawa Tengah.\n(4) Ibu membeli Gula Jawa dan Kacang Tanah di warung.", "question": "Penggunaan huruf kapital yang benar terdapat pada kalimat nomor ....", "options": ["A. (1) dan (2)", "B. (2) dan (3)", "C. (1) dan (4)", "D. (3) dan (4)"], "answer": 1, "explanation": "Kalimat (2) benar karena 'Tanah Suci' adalah nama tempat/julukan geografis keagamaan; kalimat (3) benar karena 'Sungai Serayu' dan 'Jawa Tengah' adalah nama geografi. Pada (1) 'Sabtu' harus kapital; pada (4) 'gula jawa' dan 'kacang tanah' bukan nama geografi sehingga tidak kapital."}, {"no": 38, "hasImage": false, "passage": "Bacalah kutipan dialog berikut!\nFadli : \"Han, mengapa kamu tampak murung sejak pagi?\"\nFarhan : \"Buku cerita yang kupinjam dari perpustakaan hilang, Fad. Aku bingung harus bagaimana.\"\nFadli : \"Coba kita cari bersama di tasmu dan di kolong meja kelas dulu, siapa tahu terselip.\"\nFarhan : \"Ide bagus, Fad. Ayo kita periksa sekarang!\"", "question": "Latar tempat terjadinya percakapan antara Fadli dan Farhan adalah ....", "options": ["A. di ruang perpustakaan", "B. di dalam ruang kelas", "C. di halaman madrasah", "D. di kantin sekolah"], "answer": 1, "explanation": "Ucapan Fadli 'Coba kita cari bersama di tasmu dan di kolong meja kelas dulu' menunjukkan bahwa mereka berada di dalam kelas."}, {"no": 39, "hasImage": false, "passage": "Perhatikan penulisan alamat surat berikut!\nKepada Yth.\nBapak Kepala MI Raudhatul Huda\ndi Tempat", "question": "Perbaikan penulisan alamat tujuan surat resmi tersebut agar efektif dan sesuai EYD V adalah ....", "options": ["A. Yth. Kepala MI Raudhatul Huda di tempat", "B. Kepada Yth. Kepala MI Raudhatul Huda di Tempat", "C. Yth. Bapak Kepala MI Raudhatul Huda Di Tempat", "D. Kepada Bapak Kepala MI Raudhatul Huda di tempat"], "answer": 0, "explanation": "Dalam surat resmi, tidak perlu memakai kata 'Kepada' bersamaan dengan 'Yth.', tidak menggunakan sapaan 'Bapak' sebelum nama jabatan resmi ('Kepala MI...'), dan kata depan 'di' pada 'di tempat' ditulis huruf kecil."}, {"no": 40, "hasImage": false, "passage": "Bacalah paragraf berikut!\nOlahraga bersepeda kini semakin digemari oleh berbagai kalangan masyarakat. Bersepeda secara teratur dapat melatih kekuatan otot kaki, menjaga kesehatan jantung, serta mengurangi polusi udara. [...]", "question": "Kalimat ajakan yang tepat untuk melengkapi bagian akhir paragraf persuasi tersebut adalah ....", "options": ["A. Harga sepeda lipat saat ini sangat bervariasi di toko olahraga.", "B. Oleh karena itu, mari kita biasakan bersepeda agar tubuh sehat dan lingkungan tetap bersih!", "C. Setiap pengendara sepeda wajib memiliki surat izin mengemudi.", "D. Bersepeda sebaiknya hanya dilakukan pada malam hari saat jalanan sepi."], "answer": 1, "explanation": "Paragraf persuasi ditutup dengan kalimat ajakan ('Oleh karena itu, mari kita biasakan bersepeda...') yang selaras dengan manfaat bersepeda pada kalimat sebelumnya."}];
+
+let currentIdx = 0;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let doubtFlags = new Array(QUESTIONS.length).fill(false);
+let totalSeconds = 60 * 60; // 1 jam = 3600 detik
+let timerInterval = null;
+let examFinished = false;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function startExam() {
+  const nameVal = document.getElementById('studentName').value.trim() || 'Siswa Kelas 6';
+  const classVal = document.getElementById('studentClass').value.trim();
+  document.getElementById('studentDisplay').textContent = classVal
+    ? `${nameVal} (${classVal}) • MI Raudhatul Huda`
+    : `${nameVal} • MI Raudhatul Huda`;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+
+  buildNumberGrid();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      alert('Waktu ujian 60 menit telah habis! Jawaban akan dikumpulkan otomatis.');
+      submitExam();
+      return;
+    }
+    totalSeconds--;
+    document.getElementById('timerText').textContent = formatTime(totalSeconds);
+    const box = document.getElementById('timerBox');
+    if (totalSeconds <= 300 && totalSeconds > 60) {
+      box.classList.add('warning');
+    } else if (totalSeconds <= 60) {
+      box.classList.remove('warning');
+      box.classList.add('danger');
+    }
+  }, 1000);
+}
+
+function buildNumberGrid() {
+  const grid = document.getElementById('numGrid');
+  grid.innerHTML = '';
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'num-btn' + (q.hasImage ? ' has-img' : '');
+    btn.textContent = q.no;
+    btn.id = 'nav-num-' + idx;
+    btn.onclick = () => renderQuestion(idx);
+    grid.appendChild(btn);
+  });
+}
+
+function updateNumberGrid() {
+  let answered = 0;
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.getElementById('nav-num-' + idx);
+    btn.className = 'num-btn' + (q.hasImage ? ' has-img' : '');
+    if (userAnswers[idx] !== null) {
+      answered++;
+      btn.classList.add('answered');
+    }
+    if (doubtFlags[idx]) {
+      btn.classList.add('doubt');
+    }
+    if (idx === currentIdx) {
+      btn.classList.add('active');
+    }
+  });
+  document.getElementById('answeredCount').textContent = `Terjawab: ${answered} / ${QUESTIONS.length}`;
+}
+
+function renderQuestion(idx) {
+  currentIdx = idx;
+  const q = QUESTIONS[idx];
+  document.getElementById('qTitle').textContent = `Soal Nomor ${q.no} dari ${QUESTIONS.length}`;
+  document.getElementById('qPassage').textContent = q.passage;
+  document.getElementById('qText').textContent = q.question;
+
+  const imgBadge = document.getElementById('qImgBadge');
+  const imgBox = document.getElementById('qImageContainer');
+  if (q.hasImage && q.imageSvg) {
+    imgBadge.classList.remove('hidden');
+    imgBox.classList.remove('hidden');
+    imgBox.innerHTML = q.imageSvg;
+  } else {
+    imgBadge.classList.add('hidden');
+    imgBox.classList.add('hidden');
+    imgBox.innerHTML = '';
+  }
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  q.options.forEach((optText, optIdx) => {
+    const label = document.createElement('label');
+    label.className = 'option-item' + (userAnswers[idx] === optIdx ? ' selected' : '');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'q_opt';
+    radio.checked = userAnswers[idx] === optIdx;
+    radio.onchange = () => selectOption(optIdx);
+
+    const span = document.createElement('span');
+    span.textContent = optText;
+
+    label.appendChild(radio);
+    label.appendChild(span);
+    container.appendChild(label);
+  });
+
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === QUESTIONS.length - 1;
+  document.getElementById('doubtBtn').textContent = doubtFlags[idx] ? '🚩 Hapus Ragu-ragu' : '🚩 Ragu-ragu';
+  updateNumberGrid();
+}
+
+function selectOption(optIdx) {
+  userAnswers[currentIdx] = optIdx;
+  renderQuestion(currentIdx);
+}
+
+function toggleDoubt() {
+  doubtFlags[currentIdx] = !doubtFlags[currentIdx];
+  renderQuestion(currentIdx);
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) renderQuestion(currentIdx - 1);
+}
+
+function nextQuestion() {
+  if (currentIdx < QUESTIONS.length - 1) renderQuestion(currentIdx + 1);
+}
+
+function confirmSubmit() {
+  const unanswered = userAnswers.filter(a => a === null).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri ujian dan melihat skor?`
+    : 'Semua soal sudah dijawab. Yakin ingin mengakhiri ujian dan melihat skor sekarang?';
+  if (confirm(msg)) {
+    submitExam();
+  }
+}
+
+function submitExam() {
+  if (examFinished) return;
+  examFinished = true;
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  let wrong = 0;
+  let empty = 0;
+
+  QUESTIONS.forEach((q, idx) => {
+    if (userAnswers[idx] === null) {
+      empty++;
+    } else if (userAnswers[idx] === q.answer) {
+      correct++;
+    } else {
+      wrong++;
+    }
+  });
+
+  const score = correct * 2.5;
+  const formattedScore = Number.isInteger(score) ? score : score.toFixed(1);
+
+  let predicate = '';
+  if (score >= 90) predicate = 'Predikat: Mumtaz / Sangat Baik 🌟';
+  else if (score >= 75) predicate = 'Predikat: Jayyid Jiddan / Baik 👍';
+  else if (score >= 60) predicate = 'Predikat: Jayyid / Cukup 📘';
+  else predicate = 'Predikat: Perlu Latihan Lebih Giat 💪';
+
+  const usedSec = (60 * 60) - totalSeconds;
+  const usedMin = Math.floor(usedSec / 60);
+  const remSec = usedSec % 60;
+
+  document.getElementById('resStudentInfo').textContent = document.getElementById('studentDisplay').textContent;
+  document.getElementById('finalScore').textContent = formattedScore;
+  document.getElementById('gradeLabel').textContent = predicate;
+  document.getElementById('timeUsedText').textContent = `Waktu pengerjaan: ${usedMin} menit ${remSec} detik`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statEmpty').textContent = empty;
+
+  const revContainer = document.getElementById('reviewContainer');
+  revContainer.innerHTML = '';
+
+  QUESTIONS.forEach((q, idx) => {
+    const uAns = userAnswers[idx];
+    const isCorrect = uAns === q.answer;
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (isCorrect ? 'correct' : 'wrong');
+
+    const userText = uAns !== null ? q.options[uAns] : 'Tidak dijawab';
+    const keyText = q.options[q.answer];
+    const imgBlock = (q.hasImage && q.imageSvg) ? `<div style="margin:8px 0; text-align:center;">${q.imageSvg}</div>` : '';
+
+    div.innerHTML = `
+      <span class="tag-status ${isCorrect ? 'tag-correct' : 'tag-wrong'}">
+        Soal #${q.no} ${q.hasImage ? '(Bergambar) ' : ''}• ${isCorrect ? 'BENAR (+2,5)' : (uAns === null ? 'TIDAK DIJAWAB (0)' : 'SALAH (0)')}
+      </span>
+      <p style="font-size:0.88rem; color:#475569; white-space:pre-line; margin-bottom:6px;">${q.passage}</p>
+      ${imgBlock}
+      <p style="font-weight:600; margin-bottom:8px;">${q.question}</p>
+      <p style="font-size:0.9rem;">Jawaban Kamu: <strong>${userText}</strong></p>
+      <p style="font-size:0.9rem; color:var(--success);">Kunci Jawaban: <strong>${keyText}</strong></p>
+      <div class="explanation-box"><strong>Pembahasan:</strong> ${q.explanation}</div>
+    `;
+    revContainer.appendChild(div);
+  });
+
+  document.getElementById('examScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartExam() {
+  currentIdx = 0;
+  userAnswers = new Array(QUESTIONS.length).fill(null);
+  doubtFlags = new Array(QUESTIONS.length).fill(false);
+  totalSeconds = 60 * 60;
+  examFinished = false;
+  document.getElementById('timerText').textContent = '60:00';
+  document.getElementById('timerBox').className = 'timer-box';
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
